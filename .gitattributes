@@ -3,3 +3,7 @@
 *.png binary
 # Preserve the original Visual Studio files byte for byte.
 cpp/** -text
+
+# Include the source files of both game editions in GitHub language statistics.
+csharp/**/*.cs linguist-language=C# linguist-detectable
+cpp/**/*.cpp linguist-language=C++ linguist-detectable
