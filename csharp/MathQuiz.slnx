@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MathQuiz/MathQuiz.csproj" />
+  <Project Path="Checks/Checks.csproj" />
+</Solution>

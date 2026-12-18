@@ -2,48 +2,47 @@
 
 # Math Quiz Game
 
-Five questions, four arithmetic operations, and a score to beat. A C++ console game for practicing mental math.
+Practice mental arithmetic with a space cat. Pick an operation, solve a round, then review each answer at your own pace.
 
-**[Download for Windows x64](https://github.com/Jafar-AlMufaraji/math-quiz-game/releases/download/v1.0.0/Math-Quiz-Game-v1.0.0-win-x64.exe)** · [How to play](#how-to-play) · [Build from source](#build-from-source)
+**[Download for Windows x64](https://github.com/Jafar-AlMufaraji/math-quiz-game/releases/download/v2.0.0/Math-Quiz-Game-v2.0.0-win-x64.exe)** · [Release notes](https://github.com/Jafar-AlMufaraji/math-quiz-game/releases/tag/v2.0.0) · [Original C++ game](https://github.com/Jafar-AlMufaraji/math-quiz-game/releases/tag/v1.0.0)
 
-<img src="docs/images/quiz.png" width="820" alt="Two sample questions from a console session, followed by a passing score of three out of five.">
+<img src="docs/images/play.png" width="820" alt="Math Quiz showing a question, the score, and an on-screen number pad beside a cat in a spacesuit.">
 
 </div>
 
-## How to play
+## Choose an edition
 
-Download the executable and run it from a terminal so the score stays visible after the game ends. In PowerShell, open the download folder and run
+| Edition | Source | Windows x64 |
+| --- | --- | --- |
+| [v2.0.0](https://github.com/Jafar-AlMufaraji/math-quiz-game/releases/tag/v2.0.0) · Windows Forms | [C#](csharp/) | [Download the desktop game](https://github.com/Jafar-AlMufaraji/math-quiz-game/releases/download/v2.0.0/Math-Quiz-Game-v2.0.0-win-x64.exe) |
+| [v1.0.0](https://github.com/Jafar-AlMufaraji/math-quiz-game/releases/tag/v1.0.0) · Console | [C++](cpp/) | [Download the original game](https://github.com/Jafar-AlMufaraji/math-quiz-game/releases/download/v1.0.0/Math-Quiz-Game-v1.0.0-win-x64.exe) |
 
-```powershell
-.\Math-Quiz-Game-v1.0.0-win-x64.exe
-```
+The desktop game runs from a single executable with .NET included. The file is unsigned, so Windows may show a warning. Run the console edition in a terminal to keep the final score visible.
 
-Type an integer and press **Enter** for each question. Both operands are between **50 and 100**, and the game randomly selects an operation for each question.
+## Play a round
 
-| Operation | Example | Answer |
-| --- | --- | ---: |
-| Addition | `62 + 53` | 115 |
-| Subtraction | `52 - 87` | -35 |
-| Multiplication | `65 x 80` | 5200 |
-| Integer division | `78 / 91` | 0 |
+1. Start with the original five-question challenge or press **F2** to pick a difficulty, an operation and a round of 5, 10 or 15 questions.
+2. Type your answer or use the keypad. Use **±** for negative numbers. For division, keep the whole-number part only. For example, `97 ÷ 50` gives `1`.
+3. Press **Enter** to check your answer and again to continue. The speaker button mutes the chimes.
+4. Review your answers and play again. You pass when at least half your answers are correct.
 
-Division discards the fractional part. For example, `99 / 50` gives `1`. A wrong answer reveals the correct result immediately. **Three correct answers out of five** earn a pass.
+| Choose a challenge | Review your answers |
+| :---: | :---: |
+| ![Difficulty, operation and round length](docs/images/options.png) | ![Score and question-by-question review](docs/images/result.png) |
 
-This original console version expects numeric input. If you enter a letter, the remaining questions may pass by without waiting for input. Restart the program to play again.
+## From console to desktop
+
+The [original console game](https://github.com/Jafar-AlMufaraji/math-quiz-game/tree/v1.0.0) draws numbers from 50 through 100 and mixes all four operations. The desktop edition keeps those defaults and adds adjustable rounds, keyboard and mouse controls, and a layout that moves the keypad below the question in narrow windows.
+
+<details>
+<summary>See the original C++ game</summary>
+
+![Original console session](docs/images/quiz.png)
+
+</details>
 
 ## Build from source
 
-Open [Math Quiz Game.sln](cpp/Math%20Quiz%20Game.sln) in Visual Studio with the **Desktop development with C++** workload and the **v143** toolset. Select **Release** and **x64**, then press **Ctrl+F5**.
+**C#** · Open [MathQuiz.slnx](csharp/MathQuiz.slnx) in Visual Studio Community 2026 with the .NET desktop development workload and .NET 11 SDK. Select **MathQuiz** as the startup project and press **F5**. See the [development guide](csharp/README.md) for controls and tests.
 
-Alternatively, run these commands from the repository root in an x64 Developer PowerShell for Visual Studio.
-
-```powershell
-cl.exe /nologo /EHsc /std:c++17 /O2 /MT /Fe:MathQuiz.exe "cpp\Math Quiz Game.cpp"
-.\MathQuiz.exe
-```
-
-## About this version
-
-[v1.0.0](https://github.com/Jafar-AlMufaraji/math-quiz-game/releases/tag/v1.0.0) preserves the original [C++ source](cpp/Math%20Quiz%20Game.cpp) and Visual Studio project. The question generator defines easy, medium, hard, and mixed levels. The console entry point uses the hard level with mixed operations.
-
-The Windows executable was checked with all six possible scores, from 0/5 through 5/5.
+**C++** · Open [Math Quiz Game.sln](cpp/Math%20Quiz%20Game.sln) with the Desktop development with C++ workload and the v143 toolset. Select **Release** and **x64**, then press **Ctrl+F5**. [Original build instructions](https://github.com/Jafar-AlMufaraji/math-quiz-game/blob/v1.0.0/README.md#build-from-source).
